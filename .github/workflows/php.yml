@@ -1,0 +1,39 @@
+name: Deploy CodeIgniter 3 to free PHP host (FTP)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Razorpay config is gitignored, so build it from GitHub Secrets
+      - name: Generate Razorpay config
+        run: |
+          cat > application/config/razorpay.php << 'PHP'
+          <?php
+          defined('BASEPATH') OR exit('No direct script access allowed');
+          $config['razorpay_key_id']         = '${{ secrets.RZP_KEY_ID }}';
+          $config['razorpay_key_secret']     = '${{ secrets.RZP_KEY_SECRET }}';
+          $config['razorpay_webhook_secret'] = '${{ secrets.RZP_WEBHOOK_SECRET }}';
+          $config['razorpay_currency']       = 'INR';
+          PHP
+
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Most free cPanel-style hosts use htdocs/ or public_html/ ; check your host's panel
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
