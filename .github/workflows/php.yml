@@ -1,4 +1,4 @@
-name: Deploy CodeIgniter 3 to free PHP host (FTP)
+name: Deploy to https://payment-sites.freedev.app/
 
 on:
   push:
@@ -18,8 +18,8 @@ jobs:
           cat > application/config/razorpay.php << 'PHP'
           <?php
           defined('BASEPATH') OR exit('No direct script access allowed');
-          $config['razorpay_key_id']         = '${{ secrets.RZP_KEY_ID }}';
-          $config['razorpay_key_secret']     = '${{ secrets.RZP_KEY_SECRET }}';
+          $config['razorpay_key_id']         = 'rzp_test_U4mugHkOYi3lKh';
+          $config['razorpay_key_secret']     = '4i936QvB4aCeKSXSEkC88b7u';
           $config['razorpay_webhook_secret'] = '${{ secrets.RZP_WEBHOOK_SECRET }}';
           $config['razorpay_currency']       = 'INR';
           PHP
@@ -27,11 +27,11 @@ jobs:
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ftpupload.net
+          username: 'if0_43541981'
+          password: '78HIXZTF3M'
           # Most free cPanel-style hosts use htdocs/ or public_html/ ; check your host's panel
-          server-dir: /htdocs/
+          server-dir: /payment-sites.freedev.app/htdocs/paymentgatewayapp/
           exclude: |
             **/.git*
             **/.git*/**
